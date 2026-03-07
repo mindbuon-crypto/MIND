@@ -6,40 +6,39 @@ local VirtualUser = game:GetService("VirtualUser")
 
 -- ANTI AFK
 player.Idled:Connect(function()
-VirtualUser:CaptureController()
-VirtualUser:ClickButton2(Vector2.new())
+    VirtualUser:CaptureController()
+    VirtualUser:ClickButton2(Vector2.new())
 end)
 
 local char = player.Character or player.CharacterAdded:Wait()
 local root = char:WaitForChild("HumanoidRootPart")
 
 player.CharacterAdded:Connect(function(c)
-char = c
-root = c:WaitForChild("HumanoidRootPart")
+    char = c
+    root = c:WaitForChild("HumanoidRootPart")
 end)
 
 -- VARIABLES
 local auto = false
 local freeze = false
-
 local lastPos
 
 -- TOẠ ĐỘ
 local islands = {
-{"ĐẢO 1",CFrame.new(156,30,27)},
-{"ĐẢO 2",CFrame.new(1732,125,-394)},
-{"ĐẢO 3",CFrame.new(965,36,1404)},
-{"ĐẢO 4",CFrame.new(550,33,-995)},
-{"ĐẢO 5",CFrame.new(-393,24,1068)}
+    {"ĐẢO 1", CFrame.new(156,30,27)},
+    {"ĐẢO 2", CFrame.new(1732,125,-394)},
+    {"ĐẢO 3", CFrame.new(965,36,1404)},
+    {"ĐẢO 4", CFrame.new(550,33,-995)},
+    {"ĐẢO 5", CFrame.new(-393,24,1068)}
 }
 
 local sellNPC = CFrame.new(-534,27,1160)
 
 -- GUI
-local gui = Instance.new("ScreenGui",game.CoreGui)
+local gui = Instance.new("ScreenGui", game.CoreGui)
 
 -- ICON
-local toggle = Instance.new("TextButton",gui)
+local toggle = Instance.new("TextButton", gui)
 toggle.Size = UDim2.new(0,60,0,60)
 toggle.Position = UDim2.new(0,20,0.5,-30)
 toggle.Text = "MIND"
@@ -47,20 +46,22 @@ toggle.TextScaled = true
 toggle.BackgroundColor3 = Color3.fromRGB(0,0,0)
 toggle.TextColor3 = Color3.new(1,1,1)
 toggle.Draggable = true
-Instance.new("UICorner",toggle).CornerRadius = UDim.new(1,0)
+
+Instance.new("UICorner", toggle).CornerRadius = UDim.new(1,0)
 
 -- MENU
-local main = Instance.new("Frame",gui)
+local main = Instance.new("Frame", gui)
 main.Size = UDim2.new(0,440,0,460)
 main.Position = UDim2.new(0.5,-220,0.5,-230)
 main.BackgroundColor3 = Color3.fromRGB(25,25,25)
 main.Visible = false
 main.Active = true
 main.Draggable = true
-Instance.new("UICorner",main)
+
+Instance.new("UICorner", main)
 
 -- TITLE
-local title = Instance.new("TextLabel",main)
+local title = Instance.new("TextLabel", main)
 title.Size = UDim2.new(1,0,0,40)
 title.BackgroundTransparency = 1
 title.Text = "MIND HUB V2"
@@ -68,32 +69,31 @@ title.TextScaled = true
 title.TextColor3 = Color3.new(1,1,1)
 
 -- LEFT PANEL
-local left = Instance.new("Frame",main)
+local left = Instance.new("Frame", main)
 left.Position = UDim2.new(0,0,0,50)
 left.Size = UDim2.new(0.5,0,1,-50)
 left.BackgroundTransparency = 1
 
 -- RIGHT PANEL
-local right = Instance.new("Frame",main)
+local right = Instance.new("Frame", main)
 right.Position = UDim2.new(0.5,0,0,50)
 right.Size = UDim2.new(0.5,0,1,-50)
 right.BackgroundTransparency = 1
 
 -- BUTTON CREATOR
-local function createButton(parent,text,y)
+local function createButton(parent, text, y)
 
-local b = Instance.new("TextButton",parent)
-b.Size = UDim2.new(1,-20,0,40)
-b.Position = UDim2.new(0,10,0,y)
-b.Text = text
-b.TextScaled = true
-b.BackgroundColor3 = Color3.fromRGB(255,105,180)
-b.TextColor3 = Color3.new(1,1,1)
+    local b = Instance.new("TextButton", parent)
+    b.Size = UDim2.new(1,-20,0,40)
+    b.Position = UDim2.new(0,10,0,y)
+    b.Text = text
+    b.TextScaled = true
+    b.BackgroundColor3 = Color3.fromRGB(255,105,180)
+    b.TextColor3 = Color3.new(1,1,1)
 
-Instance.new("UICorner",b).CornerRadius = UDim.new(1,0)
+    Instance.new("UICorner", b).CornerRadius = UDim.new(1,0)
 
-return b
-
+    return b
 end
 
 -- AUTO FARM
@@ -101,13 +101,13 @@ local autoBtn = createButton(left,"AUTO FARM",10)
 
 autoBtn.MouseButton1Click:Connect(function()
 
-auto = not auto
+    auto = not auto
 
-if auto then
-autoBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
-else
-autoBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
-end
+    if auto then
+        autoBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
+    else
+        autoBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
+    end
 
 end)
 
@@ -116,45 +116,43 @@ local freezeBtn = createButton(left,"ĐỨNG YÊN",70)
 
 freezeBtn.MouseButton1Click:Connect(function()
 
-freeze = not freeze
+    freeze = not freeze
 
-if freeze then
-root.Anchored = true
-freezeBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
-else
-root.Anchored = false
-freezeBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
-end
+    if freeze then
+        root.Anchored = true
+        freezeBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
+    else
+        root.Anchored = false
+        freezeBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
+    end
 
 end)
+
 -- SELL BUTTON
 local sellBtn = createButton(left,"BÁN ĐỒ",130)
 
 sellBtn.MouseButton1Click:Connect(function()
 
-lastPos = root.CFrame
+    lastPos = root.CFrame
+    root.CFrame = sellNPC
 
-root.CFrame = sellNPC
+    task.wait(0)
 
-task.wait(0)
+    local cam = workspace.CurrentCamera
+    local x = cam.ViewportSize.X * 0.40
+    local y = cam.ViewportSize.Y * 0.62
 
--- click bán tất cả
-local cam = workspace.CurrentCamera
-local x = cam.ViewportSize.X * 0.40
-local y = cam.ViewportSize.Y * 0.62
+    VIM:SendMouseButtonEvent(x,y,0,true,game,0)
+    VIM:SendMouseButtonEvent(x,y,0,false,game,0)
 
-VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-VIM:SendMouseButtonEvent(x,y,0,false,game,0)
+    task.wait(0.03)
 
-task.wait(0.03)
-
-if lastPos then
-root.CFrame = lastPos
-end
+    if lastPos then
+        root.CFrame = lastPos
+    end
 
 end)
 
--- ĐÓNG MENU (CLICK NÚT X)
 task.wait(0.05)
 
 local cam = workspace.CurrentCamera
@@ -169,108 +167,99 @@ local y = 10
 
 for i,v in ipairs(islands) do
 
-local btn = createButton(right,v[1],y)
-btn.BackgroundColor3 = Color3.fromRGB(0,170,255)
+    local btn = createButton(right,v[1],y)
+    btn.BackgroundColor3 = Color3.fromRGB(0,170,255)
 
-btn.MouseButton1Click:Connect(function()
-root.CFrame = v[2]
-end)
+    btn.MouseButton1Click:Connect(function()
+        root.CFrame = v[2]
+    end)
 
-y = y + 50
+    y = y + 50
 
 end
 
 -- TOGGLE MENU
 toggle.MouseButton1Click:Connect(function()
-main.Visible = not main.Visible
+    main.Visible = not main.Visible
 end)
 
 -- AUTO SKILL + FISH
 task.spawn(function()
 
-local skills = {
-Enum.KeyCode.Z,
-Enum.KeyCode.X,
-Enum.KeyCode.C,
-Enum.KeyCode.V
-}
+    local skills = {
+        Enum.KeyCode.Z,
+        Enum.KeyCode.X,
+        Enum.KeyCode.C,
+        Enum.KeyCode.V
+    }
 
-local index = 1
+    local index = 1
 
-while true do
-task.wait(0.2)
+    while true do
+        task.wait(0.2)
 
-if auto and main.Visible == false then
+        if auto and main.Visible == false then
 
--- CLICK FISHING
-local cam = workspace.CurrentCamera
-local x = cam.ViewportSize.X * 0.69
-local y = cam.ViewportSize.Y * 0.62
+            local cam = workspace.CurrentCamera
+            local x = cam.ViewportSize.X * 0.69
+            local y = cam.ViewportSize.Y * 0.62
 
-VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-VIM:SendMouseButtonEvent(x,y,0,false,game,0)
+            VIM:SendMouseButtonEvent(x,y,0,true,game,0)
+            VIM:SendMouseButtonEvent(x,y,0,false,game,0)
 
--- SKILL
-local key = skills[index]
+            local key = skills[index]
 
-VIM:SendKeyEvent(true,key,false,game)
-task.wait(0.05)
-VIM:SendKeyEvent(false,key,false,game)
+            VIM:SendKeyEvent(true,key,false,game)
+            task.wait(0.05)
+            VIM:SendKeyEvent(false,key,false,game)
 
-index = index + 1
+            index = index + 1
 
-if index > #skills then
-index = 1
-end
+            if index > #skills then
+                index = 1
+            end
 
-end
-
-end
-
+        end
+    end
 end)
 
 sellBtn.MouseButton1Click:Connect(function()
 
-local sellPos = CFrame.new(-534,27,1160)
-local oldPos = root.CFrame
+    local sellPos = CFrame.new(-534,27,1160)
+    local oldPos = root.CFrame
 
--- TELE TỚI NPC
-root.CFrame = sellPos * CFrame.new(0,0,3)
-task.wait(0.25)
+    root.CFrame = sellPos * CFrame.new(0,0,3)
 
--- BẤM E MỞ SHOP
-for i = 1,4 do
-VIM:SendKeyEvent(true,Enum.KeyCode.E,false,game)
-task.wait(0.03)
-VIM:SendKeyEvent(false,Enum.KeyCode.E,false,game)
-task.wait(0.02)
-end
+    task.wait(0.25)
 
-task.wait(0.1)
+    for i = 1,4 do
+        VIM:SendKeyEvent(true,Enum.KeyCode.E,false,game)
+        task.wait(0.03)
+        VIM:SendKeyEvent(false,Enum.KeyCode.E,false,game)
+        task.wait(0.02)
+    end
 
--- CLICK SELL
-local cam = workspace.CurrentCamera
-local x = cam.ViewportSize.X * 0.40
-local y = cam.ViewportSize.Y * 0.62
+    task.wait(0.1)
 
-for i = 1,5 do
-VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-VIM:SendMouseButtonEvent(x,y,0,false,game,0)
-task.wait(0.15)
-end
+    local cam = workspace.CurrentCamera
+    local x = cam.ViewportSize.X * 0.40
+    local y = cam.ViewportSize.Y * 0.62
 
--- BẤM X ĐÓNG MENU
-local closeX = cam.ViewportSize.X * 0.78
-local closeY = cam.ViewportSize.Y * 0.32
+    for i = 1,5 do
+        VIM:SendMouseButtonEvent(x,y,0,true,game,0)
+        VIM:SendMouseButtonEvent(x,y,0,false,game,0)
+        task.wait(0.15)
+    end
 
-VIM:SendMouseButtonEvent(closeX,closeY,0,true,game,0)
-VIM:SendMouseButtonEvent(closeX,closeY,0,false,game,0)
+    local closeX = cam.ViewportSize.X * 0.78
+    local closeY = cam.ViewportSize.Y * 0.32
 
-task.wait(0.05)
+    VIM:SendMouseButtonEvent(closeX,closeY,0,true,game,0)
+    VIM:SendMouseButtonEvent(closeX,closeY,0,false,game,0)
 
--- TELE VỀ
-root.CFrame = oldPos
+    task.wait(0.05)
 
+    root.CFrame = oldPos
 
 end)
 
@@ -279,23 +268,23 @@ local eBtn = createButton(left,"CLICK E 0S",190)
 
 eBtn.MouseButton1Click:Connect(function()
 
-instantE = not instantE
+    instantE = not instantE
 
-if instantE then
-eBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
+    if instantE then
+        eBtn.BackgroundColor3 = Color3.fromRGB(0,255,0)
 
--- xoá thời gian giữ E
-for _,v in pairs(workspace:GetDescendants()) do
-if v:IsA("ProximityPrompt") then
-v.HoldDuration = 0
-end
-end
+        for _,v in pairs(workspace:GetDescendants()) do
+            if v:IsA("ProximityPrompt") then
+                v.HoldDuration = 0
+            end
+        end
 
-else
-eBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
-end
+    else
+        eBtn.BackgroundColor3 = Color3.fromRGB(255,105,180)
+    end
 
 end)
+
 -- CREDIT
 local credit = Instance.new("TextLabel",main)
 credit.Size = UDim2.new(1,0,0,70)
@@ -308,134 +297,58 @@ credit.TextColor3 = Color3.fromRGB(0,255,170)
 -- AUTO SELL KHI FULL INVENTORY
 task.spawn(function()
 
-while true do
-task.wait(1.5)
+    while true do
+        task.wait(1.5)
 
-for _,v in pairs(player.PlayerGui:GetDescendants()) do
-if v:IsA("TextLabel") then
+        for _,v in pairs(player.PlayerGui:GetDescendants()) do
+            if v:IsA("TextLabel") then
 
-local text = string.lower(v.Text)
+                local text = string.lower(v.Text)
 
-if string.find(text,"full inventory") then
+                if string.find(text,"full inventory") then
 
-local oldPos = root.CFrame
+                    local oldPos = root.CFrame
 
--- TELE TỚI NPC
-root.CFrame = sellNPC * CFrame.new(0,0,3)
-task.wait(0.25)
+                    root.CFrame = sellNPC * CFrame.new(0,0,3)
 
--- BẤM E
-VIM:SendKeyEvent(true,Enum.KeyCode.E,false,game)
-task.wait(0.05)
-VIM:SendKeyEvent(false,Enum.KeyCode.E,false,game)
+                    task.wait(0.25)
 
-task.wait(0.15)
+                    VIM:SendKeyEvent(true,Enum.KeyCode.E,false,game)
+                    task.wait(0.05)
+                    VIM:SendKeyEvent(false,Enum.KeyCode.E,false,game)
 
--- CLICK BÁN
-local cam = workspace.CurrentCamera
-local x = cam.ViewportSize.X * 0.40
-local y = cam.ViewportSize.Y * 0.62
+                    task.wait(0.15)
 
-for i = 1,6 do
-VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-VIM:SendMouseButtonEvent(x,y,0,false,game,0)
-task.wait(0.08)
-end
+                    local cam = workspace.CurrentCamera
+                    local x = cam.ViewportSize.X * 0.40
+                    local y = cam.ViewportSize.Y * 0.62
 
--- ĐÓNG MENU (BẤM X)
-task.wait(0.2)
+                    for i = 1,6 do
+                        VIM:SendMouseButtonEvent(x,y,0,true,game,0)
+                        VIM:SendMouseButtonEvent(x,y,0,false,game,0)
+                        task.wait(0.08)
+                    end
 
-local closeX = cam.ViewportSize.X * 0.78
-local closeY = cam.ViewportSize.Y * 0.32
+                    task.wait(0.2)
 
-for i = 1,4 do
-VIM:SendMouseButtonEvent(closeX,closeY,0,true,game,0)
-VIM:SendMouseButtonEvent(closeX,closeY,0,false,game,0)
-task.wait(0.05)
-end
+                    local closeX = cam.ViewportSize.X * 0.78
+                    local closeY = cam.ViewportSize.Y * 0.32
 
-task.wait(0.1)
+                    for i = 1,4 do
+                        VIM:SendMouseButtonEvent(closeX,closeY,0,true,game,0)
+                        VIM:SendMouseButtonEvent(closeX,closeY,0,false,game,0)
+                        task.wait(0.05)
+                    end
 
--- TELE VỀ
-root.CFrame = oldPos
+                    task.wait(0.1)
 
-task.wait(3)
+                    root.CFrame = oldPos
 
-break
+                    task.wait(3)
 
-end
-
-end
-end
-
-end
-
-end)
-
-
--- AUTO SELL KHI FULL INVENTORY
-task.spawn(function()
-
-while true do
-task.wait(1.5)
-
-for _,v in pairs(player.PlayerGui:GetDescendants()) do
-if v:IsA("TextLabel") then
-
-local text = string.lower(v.Text)
-
-if string.find(text,"full inventory") then
-
-local oldPos = root.CFrame
-
--- TELE TỚI NPC
-root.CFrame = sellNPC * CFrame.new(0,0,3)
-task.wait(0.25)
-
--- BẤM E
-VIM:SendKeyEvent(true,Enum.KeyCode.E,false,game)
-task.wait(0.05)
-VIM:SendKeyEvent(false,Enum.KeyCode.E,false,game)
-
-task.wait(0.15)
-
--- CLICK BÁN
-local cam = workspace.CurrentCamera
-local x = cam.ViewportSize.X * 0.40
-local y = cam.ViewportSize.Y * 0.62
-
-for i = 1,6 do
-VIM:SendMouseButtonEvent(x,y,0,true,game,0)
-VIM:SendMouseButtonEvent(x,y,0,false,game,0)
-task.wait(0.08)
-end
-
--- ĐÓNG MENU (BẤM X)
-task.wait(0.2)
-
-local closeX = cam.ViewportSize.X * 0.78
-local closeY = cam.ViewportSize.Y * 0.32
-
-for i = 1,4 do
-VIM:SendMouseButtonEvent(closeX,closeY,0,true,game,0)
-VIM:SendMouseButtonEvent(closeX,closeY,0,false,game,0)
-task.wait(0.05)
-end
-
-task.wait(0.1)
-
--- TELE VỀ
-root.CFrame = oldPos
-
-task.wait(3)
-
-break
-
-end
-
-end
-end
-
-end
-
+                    break
+                end
+            end
+        end
+    end
 end)
